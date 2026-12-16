@@ -49,6 +49,26 @@
     .entry-title { font-size: 17px; line-height: 1.45; font-weight: 650; margin: 0; }
     .entry-date, .entry-location { font-size: 15px; color: var(--muted); text-align: right; }
     @media (max-width: 760px) { .entry-header { grid-template-columns: minmax(0, 1fr); row-gap: 4px; } .entry-date, .entry-location { text-align: left; } .entry-detail { grid-row: 2; } }
+    .affiliation-entry { display: flex; align-items: center; gap: 20px; margin: 14px 0 24px; }
+    .affiliation-content { flex: 1; min-width: 0; }
+    .affiliation-content .details { margin: 4px 0 0; }
+    .affiliation-content .details li { padding: 0; }
+    .affiliation-entry .entry-date, .affiliation-entry .entry-location { text-align: left; }
+    .affiliation-logo { display: block; order: 1; flex: 0 0 auto; width: 142px; height: 52px; object-fit: contain; padding: 6px; border-radius: 4px; }
+    .hanyang-logo, .rwth-logo { width: 158px; height: 57px; }
+    .research-logo { height: 68px; }
+    .ika-logo { padding-inline: 41px; }
+    .ircv-logo { width: 158px; padding-inline: 8px; }
+    [data-theme="dark"] .hanyang-logo { filter: brightness(1.8); }
+    [data-theme="dark"] .ircv-logo { filter: brightness(1.35); }
+    @media (max-width: 600px) {
+      .affiliation-entry { align-items: flex-start; gap: 12px; }
+      .affiliation-logo { width: 98px; height: 40px; }
+      .hanyang-logo, .rwth-logo { width: 110px; height: 44px; }
+      .research-logo { height: 52px; }
+      .ika-logo { padding-inline: 29px; }
+      .ircv-logo { width: 110px; padding-inline: 7px; }
+    }
     .experience-entry { margin: 14px 0 26px; }
     .experience-entry .entry-header { margin: 0 0 8px; }
     .experience-entry .details { margin: 8px 0 0; }
@@ -67,6 +87,7 @@
           <a href="https://github.com/kmin2426">GitHub</a>
           <a href="https://www.linkedin.com/in/dongmin-kim-kmin2426/">LinkedIn</a>
           <a href="mailto:ehdals1199@hanyang.ac.kr">Email</a>
+          <a href="projects/">Projects</a>
           <a href="etc.html">Etc</a>
           <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden>
             <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1a9 9 0 1 0 10 10Z"/></svg>
@@ -82,71 +103,52 @@
       </section>
       <section aria-labelledby="education">
         <h2 id="education">Education</h2>
-        <div class="entry-header">
-          <h3 class="entry-title"><a href="https://www.hanyang.ac.kr/web/eng/">Hanyang University</a></h3>
-          <p class="entry-date">Mar. 2021 – Expected Aug. 2027</p>
-          <p class="entry-detail">B.S. in Automotive Engineering (Minor in Data Science)</p>
-          <p class="entry-location">Seoul, Republic of Korea</p>
+        <div class="affiliation-entry">
+          <img class="affiliation-logo hanyang-logo" src="assets/hanyang-logo.png" alt="" width="360" height="110">
+          <div class="affiliation-content">
+            <h3 class="entry-title"><a href="https://www.hanyang.ac.kr/web/eng/">Hanyang University</a></h3>
+            <ul class="details">
+              <li>B.S. in Automotive Engineering (Minor in Data Science)</li>
+              <li class="entry-date">Mar. 2021 – Expected Aug. 2027</li>
+              <li class="entry-location">Seoul, Republic of Korea</li>
+            </ul>
+          </div>
         </div>
-        <div class="entry-header">
-          <h3 class="entry-title"><a href="https://www.rwth-aachen.de/">RWTH Aachen University</a></h3>
-          <p class="entry-date">Mar. 2026 – Aug. 2026</p>
-          <p class="entry-detail">Exchange Student, Faculty of Mechanical Engineering</p>
-          <p class="entry-location">Aachen, Germany</p>
+        <div class="affiliation-entry">
+          <img class="affiliation-logo rwth-logo" src="assets/rwth-aachen-logo.png" alt="" width="360" height="99">
+          <div class="affiliation-content">
+            <h3 class="entry-title"><a href="https://www.rwth-aachen.de/">RWTH Aachen University</a></h3>
+            <ul class="details">
+              <li>Exchange Student, Faculty of Mechanical Engineering</li>
+              <li class="entry-date">Mar. 2026 – Aug. 2026</li>
+              <li class="entry-location">Aachen, Germany</li>
+            </ul>
+          </div>
         </div>
       </section>
       <section aria-labelledby="research-experience">
         <h2 id="research-experience">Research Experience</h2>
-        <div class="experience-entry">
-          <div class="entry-header">
+        <div class="affiliation-entry">
+          <img class="affiliation-logo research-logo ika-logo" src="assets/ika-logo.png" alt="" width="205" height="123">
+          <div class="affiliation-content">
             <h3 class="entry-title"><a href="https://www.ika.rwth-aachen.de/en/">Institute for Automotive Engineering (ika)</a></h3>
-            <p class="entry-date">Mar. 2026 – Aug. 2026</p>
-            <p class="entry-detail">Research Intern, Vehicle Intelligence &amp; Automated Driving Team</p>
-            <p class="entry-location">Aachen, Germany</p>
+            <ul class="details">
+              <li>Research Intern, Vehicle Intelligence &amp; Automated Driving Team</li>
+              <li class="entry-date">Mar. 2026 – Aug. 2026</li>
+              <li class="entry-location">Aachen, Germany</li>
+            </ul>
           </div>
-          <ul class="details">
-            <li>Developed a ROS 2-based toolkit for evaluating 2D/3D object detection on rosbag recordings from the research vehicle <strong><a href="https://www.ika.rwth-aachen.de/en/competences/equipment/research-vehicles/karl-en.html">karl.</a></strong></li>
-            <li>Implemented evaluation metrics, automated reporting, and parameter optimization for perception systems</li>
-          </ul>
         </div>
-        <div class="experience-entry">
-          <div class="entry-header">
+        <div class="affiliation-entry">
+          <img class="affiliation-logo research-logo ircv-logo" src="assets/ircv-logo.png" alt="" width="220" height="106">
+          <div class="affiliation-content">
             <h3 class="entry-title"><a href="https://ircv.hanyang.ac.kr/">Intelligent Robotics and Computer Vision Lab</a></h3>
-            <p class="entry-date">Sep. 2025 – Feb. 2026</p>
-            <p class="entry-detail">Undergraduate Researcher (Advisor: <a href="https://ircv.hanyang.ac.kr/team/soonmin-hwang">Prof. Soonmin Hwang</a>)</p>
-            <p class="entry-location">Seoul, Republic of Korea</p>
+            <ul class="details">
+              <li>Undergraduate Researcher (Advisor: <a href="https://scholar.google.com/citations?user=XkY5-sUAAAAJ">Prof. Soonmin Hwang</a>)</li>
+              <li class="entry-date">Sep. 2025 – Feb. 2026</li>
+              <li class="entry-location">Seoul, Republic of Korea</li>
+            </ul>
           </div>
-          <ul class="details">
-            <li>Participated in the development of a traffic-light perception module for T-CAR, a Level 4 autonomous driving research vehicle</li>
-            <li>Conducted on-road data acquisition and sensor calibration for perception experiments</li>
-          </ul>
-        </div>
-      </section>
-      <section aria-labelledby="projects">
-        <h2 id="projects">Projects</h2>
-        <div class="experience-entry">
-          <div class="entry-header">
-            <h3 class="entry-title">Where Does Visual Detail Matter?</h3>
-            <p class="entry-date">Sep. 2026 – Nov. 2026</p>
-            <p class="entry-detail">Bachelor’s Thesis (Advisor: <a href="https://scholar.google.com/citations?user=uj95Nj0AAAAJ&amp;hl=en">Prof. Kichun Jo</a>) · <strong>First Prize</strong></p>
-            <p class="entry-location">Hanyang University</p>
-          </div>
-          <ul class="details">
-            <li>Designed a controlled study of target vs. context detail in VLMs, fixing input size and visual-token budget and varying only where detail is kept (3 models, 3 benchmarks)</li>
-            <li>Showed that detail on the target, not overall sharpness, drives accuracy, and that the benefit of zooming in depends on keeping that detail</li>
-          </ul>
-        </div>
-        <div class="experience-entry">
-          <div class="entry-header">
-            <h3 class="entry-title"><a href="https://github.com/kmin2426/kaist-mobility-challenge-h6">KAIST Mobility Challenge 2025</a></h3>
-            <p class="entry-date">Oct. 2025 – Feb. 2026</p>
-            <p class="entry-detail">Team Leader</p>
-            <p class="entry-location">KAIST AX Research Institute</p>
-          </div>
-          <ul class="details">
-            <li>Led development of a multi-CAV controller for unsignalized intersections and roundabouts</li>
-            <li>Validated the controller in a ROS 2 simulator and deployed it on four embedded vehicles</li>
-          </ul>
         </div>
       </section>
       <section aria-labelledby="publication">
